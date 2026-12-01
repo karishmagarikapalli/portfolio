@@ -2,6 +2,10 @@
 
 Static portfolio; open [index.html](index.html) locally or deploy the repository through GitHub Pages. Existing testimonials remain unchanged. Contact uses a direct email link; no PHP/email API is required.
 
+## Interactive Engineering Lab
+
+The Projects section leads with four interactive, browser-only showcases: Cache Cascade (distributed caching), Schema Sleuth (data quality), Orbit Ops (constraint optimization), and Access Arcade (accessible frontend interaction). Each card links to its own GitHub repository and GitHub Pages demo. These are educational simulations and games, not claims of production infrastructure, real orbital planning, or accessibility certification. Existing projects remain below the lab; the theme credit, career copy and testimonials are unchanged.
+
 ## GitHub Pages
 
 In this repository's Settings > Pages, select GitHub Actions as the build source. The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` and can also be started manually from Actions. It installs with pnpm 10.4.1 and the frozen lockfile, runs all tests and the static checker, then checks the staged site again before publishing through the `github-pages` environment.
