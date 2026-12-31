@@ -18,7 +18,7 @@ The upload path is `${{ runner.temp }}/portfolio-pages`, containing only `index.
 
 ## Local Checks
 
-From the portfolio directory, with Node.js 20 or newer and pnpm 10.4.1 installed (matching the package manifest):
+From the portfolio directory, with Node.js 20.19 or newer and pnpm 10.4.1 installed (matching the package manifest):
 
 ```powershell
 pnpm install --frozen-lockfile --ignore-scripts
