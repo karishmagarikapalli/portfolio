@@ -143,6 +143,23 @@ h1, h2, h3, h4, h5, h6 {
 .project-lab-links > .portfolio-action:focus-visible { background: var(--lab-accent); color: #040404; }
 .project-existing-heading { margin: 44px 0 24px; }
 
+.project-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.project-catalog > li {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 20px;
+}
+
+.project-catalog h4 {
+  font-size: 19px;
+}
+
 .textile-feature {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -741,6 +758,16 @@ section .container {
 /*--------------------------------------------------------------
 # Resume
 --------------------------------------------------------------*/
+.resume-stack {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.resume-block + .resume-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 28px;
+}
+
 .resume .resume-title {
   font-size: 26px;
   font-weight: 700;
@@ -766,13 +793,10 @@ section .container {
   margin-bottom: 10px;
 }
 
-.resume .resume-item h5 {
-  font-size: 16px;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 5px 15px;
-  display: inline-block;
-  font-weight: 600;
-  margin-bottom: 10px;
+.resume-skills,
+.resume-projects {
+  padding-left: 1.25rem;
+  line-height: 1.8;
 }
 
 .resume .resume-item ul {

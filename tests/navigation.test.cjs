@@ -13,9 +13,9 @@ function element(initialClasses = []) {
       contains: value => classes.has(value),
       add: value => classes.add(value),
       remove: value => classes.delete(value),
-      toggle(value) {
-        if (classes.has(value)) classes.delete(value);
-        else classes.add(value);
+      toggle(value, force = !classes.has(value)) {
+        if (force) classes.add(value);
+        else classes.delete(value);
       },
     },
     setAttribute: (name, value) => { attributes[name] = value; },
@@ -44,6 +44,7 @@ test('mobile menu click handler synchronizes expanded state on toggle and link s
     Swiper: function() {},
     GLightbox() {},
   });
+
   toggle.click();
   assert.equal(navbar.classList.contains('navbar-mobile'), true);
   assert.equal(toggle.classList.contains('bi-x'), true);
@@ -59,4 +60,36 @@ test('mobile menu click handler synchronizes expanded state on toggle and link s
   assert.equal(navbar.classList.contains('navbar-mobile'), false);
   assert.equal(toggle.classList.contains('bi-list'), true);
   assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+});
+
+test('an inline project link shows Projects, updates the nav, and moves focus', () => {
+    const resume = element(['section-show']);
+    const projects = element();
+    const resumeLink = Object.assign(element(['active']), { hash: '#resume' });
+    const projectLink = Object.assign(element(), { hash: '#projects' });
+    const inlineLink = Object.assign(element(['section-link']), { hash: '#projects' });
+    let focused = false;
+    projects.querySelector = selector => {
+      assert.equal(selector, 'h2');
+      return { focus() { focused = true; } };
+    };
+    const singles = { '#navbar': element(), '#header': element(['header-top']), '#projects': projects };
+    const groups = { '#navbar .nav-link': [resumeLink, projectLink], '.section-link': [inlineLink], section: [resume, projects] };
+    const document = {
+      querySelector: selector => singles[selector] || null,
+      querySelectorAll: selector => groups[selector] || [],
+    };
+    const source = fs.readFileSync(path.join(__dirname, '../assets/js/main.js'), 'utf8');
+    vm.runInNewContext(source, {
+      document,
+      window: { addEventListener() {}, scrollTo() {} },
+      Swiper: function() {},
+      GLightbox() {},
+    });
+    inlineLink.click({ preventDefault() {} });
+    assert.equal(projects.classList.contains('section-show'), true);
+    assert.equal(resume.classList.contains('section-show'), false);
+    assert.equal(projectLink.classList.contains('active'), true);
+    assert.equal(resumeLink.classList.contains('active'), false);
+    assert.equal(focused, true);
 });

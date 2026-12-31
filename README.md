@@ -4,9 +4,11 @@ Static portfolio; open [index.html](index.html) locally or deploy the repository
 
 ## Interactive Engineering Lab
 
-The Projects section leads with four interactive, browser-only showcases: Cache Cascade (distributed caching), Schema Sleuth (data quality), Orbit Ops (constraint optimization), and Access Arcade (accessible frontend interaction). Each card links to its own GitHub repository and GitHub Pages demo. These are educational simulations and games, not claims of production infrastructure, real orbital planning, or accessibility certification. Existing projects remain below the lab; the theme credit, career copy and testimonials are unchanged.
+The Projects section leads with four interactive, browser-only showcases: Cache Cascade (distributed caching), Schema Sleuth (data quality), Orbit Ops (constraint optimization), and Access Arcade (accessible frontend interaction). Each card links to its own GitHub repository and GitHub Pages demo. These are educational simulations and games, not claims of production infrastructure, real orbital planning, or accessibility certification.
 
 Woven Worlds is a separate fifth project, featured immediately below the four-card lab. Its own repository and Pages site contain an animated, cited textile atlas with regional discovery, making stages and comparison. Its environmental context is not a sustainability rating, and its curated first edition is not a live research agent.
+
+The rest of the catalog covers applications, experiments, coursework, and hackathon projects. Link to publicly reachable source, reports, or demos where available; do not link private repos as public source. The date-free Resume stacks summary, experience, skills, education, and a matching project index. Update both the index and catalog when adding a project.
 
 ## GitHub Pages
 

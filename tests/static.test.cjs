@@ -4,6 +4,29 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { checkStatic } = require('../scripts/check-static.cjs');
+const { parse } = require('parse5');
+
+test('the date-free resume index matches the project catalog', () => {
+  function descendants(node) {
+    return [node, ...(node.childNodes || []).flatMap(descendants)];
+  }
+  const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
+  const text = node => descendants(node).map(child => child.value || '').join('').trim();
+  const page = descendants(parse(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8')));
+  const resume = page.find(node => attr(node, 'id') === 'resume');
+  const stack = descendants(resume).find(node => attr(node, 'class') === 'resume-stack');
+  assert.deepEqual(descendants(stack).filter(node => node.tagName === 'h3').map(text),
+    ['Summary', 'Professional Experience', 'Skills', 'Education', 'Projects']);
+  assert.doesNotMatch(text(resume), /\b(?:19|20)\d{2}\b/);
+  const index = descendants(resume).find(node => attr(node, 'class') === 'resume-projects');
+  const projects = page.find(node => attr(node, 'id') === 'projects');
+  const names = descendants(index).filter(node => node.tagName === 'li').map(text);
+  const entries = descendants(projects)
+    .filter(node => node.tagName === 'h4' || attr(node, 'id') === 'textile-feature-title')
+    .map(text);
+  assert.deepEqual(names, entries);
+  assert.equal(new Set(names).size, names.length);
+});
 
 const form = 'https://docs.google.com/forms/d/e/FICTIONAL_ID/viewform?usp=dialog';
 const markup = `<!doctype html><html lang="en"><head><title>Fixture</title>

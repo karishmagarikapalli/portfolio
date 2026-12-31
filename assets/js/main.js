@@ -49,12 +49,18 @@
   })
 
   /**
-   * Scrool with ofset on links with a class name .scrollto
+   * Switch visible sections from the navigation or an inline section link.
    */
-  on('click', '#navbar .nav-link', function(e) {
+  function showSection(e) {
     let section = select(this.hash)
     if (section) {
       e.preventDefault()
+      const inlineLink = this.classList.contains('section-link')
+      const reveal = () => {
+        select('section', true).forEach(item => item.classList.remove('section-show'))
+        section.classList.add('section-show')
+        if (inlineLink) section.querySelector('h2').focus({ preventScroll: true })
+      }
 
       let navbar = select('#navbar')
       let header = select('#header')
@@ -62,10 +68,8 @@
       let navlinks = select('#navbar .nav-link', true)
 
       navlinks.forEach((item) => {
-        item.classList.remove('active')
+        item.classList.toggle('active', item.hash === this.hash)
       })
-
-      this.classList.add('active')
 
       if (navbar.classList.contains('navbar-mobile')) {
         navbar.classList.remove('navbar-mobile')
@@ -85,23 +89,16 @@
 
       if (!header.classList.contains('header-top')) {
         header.classList.add('header-top')
-        setTimeout(function() {
-          sections.forEach((item) => {
-            item.classList.remove('section-show')
-          })
-          section.classList.add('section-show')
-
-        }, 350);
+        setTimeout(reveal, 350)
       } else {
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        section.classList.add('section-show')
+        reveal()
       }
 
       scrollto(this.hash)
     }
-  }, true)
+  }
+  on('click', '#navbar .nav-link', showSection, true)
+  on('click', '.section-link', showSection, true)
 
   /**
    * Activate/show sections on load with hash links
